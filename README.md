@@ -163,6 +163,40 @@ python3 -m http.server 8090 --directory /tmp/quant-preview
 
 版本策略：发布时打 tag（例如 `content-v2026.12.1`），消费方固定 tag 或 commit；需要即时更新时由 dashboard 的 `repository_dispatch` 触发重建。
 
+## Release & host pull（方案 A）
+
+推 tag `content-vYYYY.MM.N` 会触发 `.github/workflows/release.yml`，发布三个不可变资产：
+
+- `site.tar.gz`：`dist/site` + `content.json`，解压即站点根
+- `content.json`：多前端清单
+- `SHA256SUMS`：`site.tar.gz` 的校验和
+
+主机上只做「下载 + 校验 + 解压 + 原子切换」，**不构建、不运行内容仓库代码**：
+
+```bash
+# 一次性安装
+mkdir -p /root/quant-web/content
+install -m 0755 scripts/pull-release.sh /root/quant-web/pull-content.sh
+/root/quant-web/pull-content.sh
+
+# 每 5 分钟拉一次
+echo '*/5 * * * * /root/quant-web/pull-content.sh >> /root/quant-web/content-pull.log 2>&1' | crontab -
+```
+
+quant-web 容器**一次性**加挂载：
+
+```bash
+-v /root/quant-web/content/current:/usr/share/nginx/html/articles:ro
+```
+
+之后：
+
+- 新增文章只改宿主机 `/root/quant-web/content/current`，容器不重启；
+- `current` 是 symlink，回滚只需指向上一个 `releases/<tag>`；
+- 保留最近 `KEEP_RELEASES`（默认 5）个 release。
+
+nginx 的 `/articles/` location 已经在本仓库对应模板里；公网 254.11 的模板副本需要一次性同步。
+
 ## 发布流程
 
 1. 在 `llm-wiki` 写草稿、证据、Why 决策（替代方案、kill criteria）。
