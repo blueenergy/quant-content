@@ -1,0 +1,13 @@
+.git
+.github
+node_modules
+dist
+articles
+assets
+modules
+schemas
+scripts
+theme
+*.md
+package*.json
+package-lock.json

@@ -56,3 +56,25 @@ jobs:
             --title "${GITHUB_REF_NAME}" \
             --notes "quant-content ${GITHUB_REF_NAME}" \
             --verify-tag
+
+      # GitHub release assets are unreliable from mainland China. Publish the
+      # same static tree as a tiny scratch image to the Aliyun ACR that the
+      # hosts already pull from; the host pull script can use CONTENT_IMAGE.
+      - name: Push content image to ACR
+        env:
+          ACR: crpi-gv3f6mfcrw75qane.cn-hangzhou.personal.cr.aliyuncs.com
+          ALIYUN_USER: ${{ secrets.ALIYUN_USER }}
+          ALIYUN_TOKEN: ${{ secrets.ALIYUN_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -z "${ALIYUN_USER:-}" ] || [ -z "${ALIYUN_TOKEN:-}" ]; then
+            echo "ALIYUN_USER/ALIYUN_TOKEN not configured; skipping ACR content image"
+            exit 0
+          fi
+          image="$ACR/wukongquant/quant-content:${GITHUB_REF_NAME}"
+          latest="$ACR/wukongquant/quant-content:latest"
+          echo "$ALIYUN_TOKEN" | docker login "$ACR" -u "$ALIYUN_USER" --password-stdin
+          docker build -f Dockerfile.content -t "$image" -t "$latest" .
+          docker push "$image"
+          docker push "$latest"
+          echo "pushed $image and $latest"

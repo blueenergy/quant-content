@@ -36,6 +36,13 @@ TAG="${TAG:-}"
 TARBALL_URL="${TARBALL_URL:-}"
 CHECKSUMS_URL="${CHECKSUMS_URL:-}"
 
+# Optional: pull the content from an OCI image instead of a GitHub Release.
+# This is the preferred path on hosts in mainland China, where GitHub release
+# asset downloads are unreliable. The image contains the content tree at /site.
+CONTENT_IMAGE="${CONTENT_IMAGE:-}"
+# Test hook: use an image that is already present locally without pulling.
+SKIP_PULL="${SKIP_PULL:-0}"
+
 log() { printf '%s %s\n' "$(date '+%F %T')" "$*"; }
 
 mkdir -p "$RELEASES_DIR"
@@ -54,6 +61,80 @@ fi
 
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
+
+prune_releases() {
+  local current="$1"
+  find "$RELEASES_DIR" -mindepth 1 -maxdepth 1 -type d -printf '%T@ %f\n' \
+    | sort -nr \
+    | awk -v keep="$KEEP_RELEASES" 'NR > keep { print $2 }' \
+    | while IFS= read -r old; do
+        [ "$old" = "$current" ] && continue
+        rm -rf "$RELEASES_DIR/$old"
+        log "pruned old release $old"
+      done
+}
+
+if [ -n "$CONTENT_IMAGE" ]; then
+  if ! command -v docker >/dev/null 2>&1; then
+    log "docker is required when CONTENT_IMAGE is set"
+    exit 1
+  fi
+
+  if [ "$SKIP_PULL" = "1" ]; then
+    log "SKIP_PULL=1; using local image $CONTENT_IMAGE"
+    if ! docker image inspect "$CONTENT_IMAGE" >/dev/null 2>&1; then
+      log "local image not found: $CONTENT_IMAGE"
+      exit 1
+    fi
+  else
+    log "pulling $CONTENT_IMAGE"
+    if ! docker pull "$CONTENT_IMAGE" >/dev/null 2>&1; then
+      log "docker pull failed for $CONTENT_IMAGE; keeping current"
+      exit 1
+    fi
+  fi
+
+  digest="$(docker inspect --format '{{index .RepoDigests 0}}' "$CONTENT_IMAGE" 2>/dev/null || true)"
+  current_state="$(cat "$STATE_FILE" 2>/dev/null || true)"
+  if [ -n "$digest" ] && [ "$digest" = "$current_state" ]; then
+    log "already on $digest; skip"
+    exit 0
+  fi
+
+  # The content image is FROM scratch with no default command; docker create
+  # needs one even though the container is never started.
+  cid="$(docker create "$CONTENT_IMAGE" true)"
+  mkdir -p "$tmp/unpack"
+  if ! docker cp "$cid:/site/." "$tmp/unpack/"; then
+    docker rm -f "$cid" >/dev/null 2>&1 || true
+    log "docker cp failed; keeping current"
+    exit 1
+  fi
+  docker rm -f "$cid" >/dev/null 2>&1 || true
+
+  if [ ! -f "$tmp/unpack/index.html" ] || [ ! -f "$tmp/unpack/content.json" ]; then
+    log "content image is missing index.html or content.json; keeping current"
+    exit 1
+  fi
+
+  release_id="${TAG:-$(printf '%s' "${digest:-$CONTENT_IMAGE}" | sha256sum | cut -c1-12)}"
+  if [ -e "$RELEASES_DIR/$release_id" ]; then
+    rm -rf "$RELEASES_DIR/$release_id"
+  fi
+  mv "$tmp/unpack" "$RELEASES_DIR/$release_id"
+  ln -sfn "releases/$release_id" "$CURRENT_LINK"
+
+  if [ -n "$LIVE_DIR" ]; then
+    rsync -a --delete --delay-updates "$RELEASES_DIR/$release_id/" "$LIVE_DIR/"
+    log "synced $release_id to $LIVE_DIR"
+  else
+    log "switched to $release_id"
+  fi
+
+  printf '%s\n' "${digest:-$release_id}" > "$STATE_FILE"
+  prune_releases "$release_id"
+  exit 0
+fi
 
 if [ -z "$TARBALL_URL" ]; then
   if [ -n "$TAG" ]; then
@@ -150,13 +231,6 @@ else
 fi
 
 current="$(basename "$(readlink "$CURRENT_LINK")")"
-find "$RELEASES_DIR" -mindepth 1 -maxdepth 1 -type d -printf '%T@ %f\n' \
-  | sort -nr \
-  | awk -v keep="$KEEP_RELEASES" 'NR > keep { print $2 }' \
-  | while IFS= read -r old; do
-      [ "$old" = "$current" ] && continue
-      rm -rf "$RELEASES_DIR/$old"
-      log "pruned old release $old"
-    done
+prune_releases "$current"
 
 log "done; current -> $current"

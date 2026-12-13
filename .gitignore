@@ -1,4 +1,8 @@
 node_modules/
 dist/
+release/
+site.tar.gz
+SHA256SUMS
+content.json
 .DS_Store
 *.log

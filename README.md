@@ -199,6 +199,28 @@ quant-web 容器**一次性**加挂载（挂 `live` 这个**真实目录**，不
 
 nginx 的 `/articles/` location 已经在本仓库对应模板里；公网 254.11 的模板副本需要一次性同步。
 
+### ACR content image（国内推荐）
+
+GitHub Release 资产从国内下载不稳定，所以 release workflow 在配置了
+`ALIYUN_USER` / `ALIYUN_TOKEN` 时，还会把同一份静态树推成 ACR 镜像：
+
+- `crpi-gv3f6mfcrw75qane.cn-hangzhou.personal.cr.aliyuncs.com/wukongquant/quant-content:<tag>`
+- `...:latest`
+
+主机侧优先用镜像拉取（ACR 已经是 quant-web 镜像的来源，主机已有登录）：
+
+```bash
+CONTENT_IMAGE=crpi-gv3f6mfcrw75qane.cn-hangzhou.personal.cr.aliyuncs.com/wukongquant/quant-content:latest \
+CONTENT_DIR=/root/quant-web/content \
+LIVE_DIR=/root/quant-web/content/live \
+/root/quant-web/pull-content.sh
+```
+
+`pull-release.sh` 会 `docker pull` → `docker create` → `docker cp /site` →
+rsync 到 `live`；GitHub Release 路径保留给公开消费和没有 ACR 登录的环境。
+需要在 `quant-content` repo 配置 `ALIYUN_USER` / `ALIYUN_TOKEN` secrets；
+未配置时 release workflow 会跳过镜像推送，不影响 GitHub Release。
+
 ## 发布流程
 
 1. 在 `llm-wiki` 写草稿、证据、Why 决策（替代方案、kill criteria）。
