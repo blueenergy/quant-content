@@ -221,6 +221,21 @@ rsync 到 `live`；GitHub Release 路径保留给公开消费和没有 ACR 登�
 需要在 `quant-content` repo 配置 `ALIYUN_USER` / `ALIYUN_TOKEN` secrets；
 未配置时 release workflow 会跳过镜像推送，不影响 GitHub Release。
 
+没有配置 secrets 时，从有 ACR 登录的机器手动推：
+
+```bash
+npm run build
+rm -rf release && mkdir release
+cp -r dist/site/. release/
+cp dist/content.json release/content.json
+ACR=crpi-gv3f6mfcrw75qane.cn-hangzhou.personal.cr.aliyuncs.com
+docker build -f Dockerfile.content \
+  -t "$ACR/wukongquant/quant-content:<tag>" \
+  -t "$ACR/wukongquant/quant-content:latest" .
+docker push "$ACR/wukongquant/quant-content:<tag>"
+docker push "$ACR/wukongquant/quant-content:latest"
+```
+
 ## 发布流程
 
 1. 在 `llm-wiki` 写草稿、证据、Why 决策（替代方案、kill criteria）。
