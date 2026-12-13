@@ -175,24 +175,26 @@ python3 -m http.server 8090 --directory /tmp/quant-preview
 
 ```bash
 # 一次性安装
-mkdir -p /root/quant-web/content
+mkdir -p /root/quant-web/content/live
 install -m 0755 scripts/pull-release.sh /root/quant-web/pull-content.sh
-/root/quant-web/pull-content.sh
+CONTENT_DIR=/root/quant-web/content LIVE_DIR=/root/quant-web/content/live /root/quant-web/pull-content.sh
 
 # 每 5 分钟拉一次
-echo '*/5 * * * * /root/quant-web/pull-content.sh >> /root/quant-web/content-pull.log 2>&1' | crontab -
+echo '*/5 * * * * CONTENT_DIR=/root/quant-web/content LIVE_DIR=/root/quant-web/content/live /root/quant-web/pull-content.sh >> /root/quant-web/content-pull.log 2>&1' | crontab -
 ```
 
-quant-web 容器**一次性**加挂载：
+quant-web 容器**一次性**加挂载（挂 `live` 这个**真实目录**，不是 `current` symlink）：
 
 ```bash
--v /root/quant-web/content/current:/usr/share/nginx/html/articles:ro
+-v /root/quant-web/content/live:/usr/share/nginx/html/articles:ro
 ```
+
+为什么挂 `live` 而不是 `current`：Docker 在容器启动时就解析 bind mount 的 host 路径；如果挂 symlink，后续把 `current` 指向新 release 不会改变容器里的挂载。`LIVE_DIR` 模式用 `rsync --delay-updates` 把已验证的 release 同步进 `live`，容器挂载不变、nginx 下次请求就读到新文件。
 
 之后：
 
-- 新增文章只改宿主机 `/root/quant-web/content/current`，容器不重启；
-- `current` 是 symlink，回滚只需指向上一个 `releases/<tag>`；
+- 新增文章只同步宿主机 `/root/quant-web/content/live`，容器不重启；
+- 回滚：`TAG=<old-release> LIVE_DIR=... pull-content.sh`，或手动 rsync 旧 release；
 - 保留最近 `KEEP_RELEASES`（默认 5）个 release。
 
 nginx 的 `/articles/` location 已经在本仓库对应模板里；公网 254.11 的模板副本需要一次性同步。

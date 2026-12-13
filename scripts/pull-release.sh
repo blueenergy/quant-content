@@ -20,6 +20,13 @@ REPO="${REPO:-blueenergy/quant-content}"
 CONTENT_DIR="${CONTENT_DIR:-/root/quant-web/content}"
 RELEASES_DIR="${RELEASES_DIR:-$CONTENT_DIR/releases}"
 CURRENT_LINK="${CURRENT_LINK:-$CONTENT_DIR/current}"
+# Optional: a real directory that is bind-mounted into the nginx container.
+# Docker resolves a bind-mounted symlink at container start, so `current` alone
+# cannot be swapped without recreating the container. With LIVE_DIR set, the
+# script rsyncs each verified release into this directory in place; the
+# container keeps its mount and serves the new files immediately.
+LIVE_DIR="${LIVE_DIR:-}"
+STATE_FILE="${STATE_FILE:-$CONTENT_DIR/live-tag}"
 LOCK_FILE="${LOCK_FILE:-/tmp/quant-content-pull.lock}"
 KEEP_RELEASES="${KEEP_RELEASES:-5}"
 API_BASE="${API_BASE:-https://api.github.com/repos/$REPO}"
@@ -32,6 +39,13 @@ CHECKSUMS_URL="${CHECKSUMS_URL:-}"
 log() { printf '%s %s\n' "$(date '+%F %T')" "$*"; }
 
 mkdir -p "$RELEASES_DIR"
+if [ -n "$LIVE_DIR" ]; then
+  if ! command -v rsync >/dev/null 2>&1; then
+    log "rsync is required when LIVE_DIR is set"
+    exit 1
+  fi
+  mkdir -p "$LIVE_DIR"
+fi
 exec 9>"$LOCK_FILE"
 if ! flock -n 9; then
   log "another pull is running; skip"
@@ -87,7 +101,14 @@ if [ -z "$tag" ] || [ -z "$tarball_url" ] || [ -z "$checksums_url" ]; then
   exit 1
 fi
 
-if [ -L "$CURRENT_LINK" ] && [ "$(basename "$(readlink "$CURRENT_LINK")")" = "$tag" ]; then
+if [ -n "$LIVE_DIR" ]; then
+  current_tag="$(cat "$STATE_FILE" 2>/dev/null || true)"
+elif [ -L "$CURRENT_LINK" ]; then
+  current_tag="$(basename "$(readlink "$CURRENT_LINK")")"
+else
+  current_tag=""
+fi
+if [ -n "$current_tag" ] && [ "$current_tag" = "$tag" ]; then
   log "already on $tag; skip"
   exit 0
 fi
@@ -120,7 +141,13 @@ if [ -e "$RELEASES_DIR/$tag" ]; then
 fi
 mv "$tmp/unpack" "$RELEASES_DIR/$tag"
 ln -sfn "releases/$tag" "$CURRENT_LINK"
-log "switched to $tag"
+if [ -n "$LIVE_DIR" ]; then
+  rsync -a --delete --delay-updates "$RELEASES_DIR/$tag/" "$LIVE_DIR/"
+  printf '%s\n' "$tag" > "$STATE_FILE"
+  log "synced $tag to $LIVE_DIR"
+else
+  log "switched to $tag"
+fi
 
 current="$(basename "$(readlink "$CURRENT_LINK")")"
 find "$RELEASES_DIR" -mindepth 1 -maxdepth 1 -type d -printf '%T@ %f\n' \
