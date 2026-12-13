@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{SEO_TITLE}}</title>
+{{SEO_META}}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700;900&display=swap">
+<style>
+{{LIST_CSS}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top__inner">
+    <a class="brand" href="/" aria-label="返回悟空量化首页">
+      <span class="brand__mark" aria-hidden="true">悟</span>
+      <span class="brand__text"><strong>悟空量化</strong><em>研究档案</em></span>
+    </a>
+    <a class="top__back" href="/">返回首页 →</a>
+  </div>
+</header>
+<main class="wrap">
+  <p class="kicker">研究档案</p>
+  <h1>把数据、口径和边界，摊开给你看。</h1>
+  <p class="dek">不是荐股，是把我们怎么想、怎么验证、哪里还不知道，写下来。每篇都尽量给出数据、口径和反例；先讲为什么做，再讲做了什么、怎么做。</p>
+  <div class="modules">{{MODULE_LINKS}}</div>
+  <section class="list" aria-label="文章列表">
+    {{ARTICLE_CARDS}}
+  </section>
+  <p class="note">共 {{COUNT}} 篇文章。所有文章只做研究与工具说明，不构成投资建议。市场有风险，决策需独立。</p>
+</main>
+<footer>
+  <div class="wrap foot">
+    <span>悟空量化 · 研究档案</span>
+    <span>© 2026 悟空量化 · 不荐股 · 不承诺收益</span>
+  </div>
+</footer>
+</body>
+</html>

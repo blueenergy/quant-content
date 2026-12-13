@@ -1,0 +1,57 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "quant-content article frontmatter",
+  "type": "object",
+  "required": [
+    "title",
+    "slug",
+    "kind",
+    "module",
+    "series",
+    "summary",
+    "question",
+    "thesis",
+    "why",
+    "published_at",
+    "updated_at",
+    "boundary",
+    "cover",
+    "status"
+  ],
+  "properties": {
+    "title": { "type": "string", "minLength": 4 },
+    "title_em": { "type": "string", "description": "标题中需要强调的子串，必须出现在 title 中" },
+    "slug": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+    "kind": { "enum": ["why", "research", "design", "release", "guide"] },
+    "module": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+    "series": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+    "themes": { "type": "array", "items": { "type": "string" } },
+    "question": { "type": "string", "minLength": 6 },
+    "thesis": { "type": "string", "minLength": 6 },
+    "why": { "type": "string", "minLength": 12 },
+    "summary": { "type": "string", "minLength": 12 },
+    "published_at": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "updated_at": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "data_as_of": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "boundary": { "type": "string", "minLength": 8 },
+    "cover": { "type": "string" },
+    "status": { "enum": ["active", "superseded", "archived"] },
+    "format": { "enum": ["markdown", "html"], "default": "markdown" },
+    "supersedes": { "type": "array", "items": { "type": "string" } },
+    "related": { "type": "array", "items": { "type": "string" } },
+    "hero_art": { "type": "string" },
+    "reading_time": { "type": "integer", "minimum": 1 },
+    "toc": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "label"],
+        "properties": {
+          "id": { "type": "string" },
+          "label": { "type": "string" }
+        }
+      }
+    }
+  },
+  "additionalProperties": true
+}

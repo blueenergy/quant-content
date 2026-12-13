@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{SEO_TITLE}}</title>
+{{SEO_META}}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700;900&display=swap">
+<style>
+{{THEME_CSS}}
+</style>
+{{HEAD_EXTRA}}
+</head>
+<body>
+
+<div class="site-head" id="siteHead">
+  <div class="wrap head-inner">
+    <a class="brand" href="/" aria-label="返回悟空量化首页">
+      <span class="brand-mark" aria-hidden="true">悟</span>
+      <span class="brand-text"><strong>悟空量化</strong><em>研究档案</em></span>
+    </a>
+    <nav class="head-nav" aria-label="章节导航">
+      {{NAV}}
+    </nav>
+    <a class="head-back" href="/articles/">研究档案</a>
+    <a class="head-cta" href="/#login">免费注册</a>
+  </div>
+  <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+</div>
+
+<header class="hero" id="top">
+  <div class="wrap {{HERO_CLASS}}">
+    <div class="hero-copy">
+      <p class="kicker"><span class="kicker-dot"></span> 悟空量化 · {{MODULE_TITLE}}</p>
+      <h1>{{TITLE_HTML}}</h1>
+      <p class="dek">{{SUMMARY}}</p>
+      <div class="hero-meta">
+        <span>{{KIND_LABEL}} · {{PUBLISHED_AT}}</span>
+        <span class="dot">·</span>
+        <span>阅读约 {{READING_TIME}} 分钟</span>
+      </div>
+    </div>
+    {{HERO_ART}}
+  </div>
+</header>
+
+{{BODY}}
+
+<section class="cta-band" aria-labelledby="cta-title">
+  <div class="wrap cta-grid">
+    <div class="cta-copy">
+      <p class="kicker kicker-light"><span class="kicker-dot"></span> {{CTA_KICKER}}</p>
+      <h2 id="cta-title">{{CTA_TITLE}}</h2>
+      <p>{{CTA_BODY}}</p>
+      <div class="cta-actions">
+        <a class="btn btn-solid" href="/#login">免费注册</a>
+        <a class="btn btn-ghost" href="{{QQ_URL}}" target="_blank" rel="noopener">加入 QQ 群</a>
+        <button class="btn btn-ghost" id="copyQq" type="button">复制群号 {{QQ_NUMBER}}</button>
+      </div>
+      <p class="copy-msg" id="copyMsg" role="status" aria-live="polite"></p>
+      <p class="risk">不荐股 · 不承诺收益 · 历史不代表未来</p>
+    </div>
+    <figure class="qr">
+      <img src="{{QQ_IMAGE}}" alt="悟空量化用户交流 QQ 群二维码，群号 {{QQ_NUMBER}}" width="1279" height="2275">
+      <figcaption>扫码加入用户交流群</figcaption>
+    </figure>
+  </div>
+</section>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <span><a href="/articles/">研究档案</a> · 悟空量化</span>
+    <span>仅供研究，不构成投资建议</span>
+  </div>
+</footer>
+
+<script>
+{{ARTICLE_JS}}
+</script>
+</body>
+</html>

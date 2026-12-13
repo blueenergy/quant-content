@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{SEO_TITLE}}</title>
+{{SEO_META}}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700;900&display=swap">
+<style>
+{{LIST_CSS}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top__inner">
+    <a class="brand" href="/" aria-label="返回悟空量化首页">
+      <span class="brand__mark" aria-hidden="true">悟</span>
+      <span class="brand__text"><strong>悟空量化</strong><em>研究档案</em></span>
+    </a>
+    <a class="top__back" href="/articles/">← 全部文章</a>
+  </div>
+</header>
+<main class="wrap">
+  <p class="kicker">模块系列</p>
+  <h1>{{MODULE_TITLE}}</h1>
+  <p class="dek">{{MODULE_WHY}}</p>
+  <section class="list" aria-label="{{MODULE_TITLE}} 文章列表">
+    {{ARTICLE_CARDS}}
+  </section>
+  <p class="note">共 {{COUNT}} 篇。这个模块的 Why、研究、设计和发布记录都收在这里；功能入口在悟空量化站内。</p>
+</main>
+<footer>
+  <div class="wrap foot">
+    <span>悟空量化 · 研究档案</span>
+    <span>© 2026 悟空量化 · 不荐股 · 不承诺收益</span>
+  </div>
+</footer>
+</body>
+</html>

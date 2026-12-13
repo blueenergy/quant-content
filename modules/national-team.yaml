@@ -1,0 +1,9 @@
+key: national-team
+title: 国家队动向
+group: market
+series: national-team
+why: 大多数产品只给国家队持仓的存量，我们想给出当天有没有在买的边际证据。
+cta_title: 今天，国家队在不在场？
+cta_body: 免费注册悟空量化，登录后在模块中心申请开通「国家队动向」。
+repo: quantFinance
+status: active
