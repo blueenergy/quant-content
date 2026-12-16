@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="zh" data-has-en="{{HAS_EN}}" data-letter-id="{{ID}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{PAGE_TITLE}}</title>
+{{SEO_META}}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700;900&family=Source+Serif+4:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="/articles/buffett/letters.css">
+<script>
+(function () {
+  try {
+    var root = document.documentElement;
+    var query = new URLSearchParams(window.location.search).get('lang');
+    var saved = localStorage.getItem('buffett:lang');
+    var lang = query === 'en' || query === 'zh' ? query : (saved === 'en' ? 'en' : 'zh');
+    if (root.getAttribute('data-has-en') !== 'true') lang = 'zh';
+    root.setAttribute('data-lang', lang);
+    root.lang = lang === 'en' ? 'en' : 'zh-CN';
+    var size = localStorage.getItem('buffett:font');
+    if (size) root.style.setProperty('--reader-size', size);
+  } catch (error) {
+    /* localStorage and URLSearchParams are optional enhancements. */
+  }
+})();
+</script>
+</head>
+<body class="letter-page" data-page="letter" data-id="{{ID}}" data-year="{{YEAR}}" data-title-zh="{{TITLE_ZH_ATTR}}" data-title-en="{{TITLE_EN_ATTR}}">
+<div class="read-progress" aria-hidden="true"><i id="readProgress"></i></div>
+<header class="lib-top">
+  <div class="wrap lib-top-inner">
+    <a class="brand" href="/" aria-label="返回悟空量化首页">
+      <span class="brand-mark" aria-hidden="true">悟</span>
+      <span class="brand-text"><strong>悟空量化</strong><em>书信库</em></span>
+    </a>
+    <div class="top-actions">
+      <a class="top-back" href="/articles/buffett/">← 书信库</a>
+      <div class="lang-switch" role="group" aria-label="阅读语言">
+        <button type="button" data-set-lang="zh" aria-pressed="true">中文</button>
+        <button type="button" data-set-lang="en" aria-pressed="false" {{EN_DISABLED}}>English{{EN_MISSING_LABEL}}</button>
+      </div>
+      <div class="font-controls" role="group" aria-label="正文字号">
+        <button type="button" id="fontDown" aria-label="减小字号">A−</button>
+        <button type="button" id="fontUp" aria-label="增大字号">A+</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="letter-main">
+  <div class="wrap letter-layout">
+    <aside class="letter-side" aria-label="阅读导航">
+      <p class="side-kicker">
+        <span class="lang-zh">{{GROUP_LABEL_ZH}}</span>
+        <span class="lang-en">{{GROUP_LABEL_EN}}</span>
+        <span class="dot">·</span>
+        <span>{{DATE_LABEL}}</span>
+      </p>
+      <p class="side-note">
+        <span class="lang-zh">{{SIDE_NOTE_ZH}}</span>
+        <span class="lang-en">{{SIDE_NOTE_EN}}</span>
+      </p>
+      <nav class="toc lang-zh" aria-label="章节目录">{{TOC_ZH}}</nav>
+      <nav class="toc lang-en" aria-label="Contents">{{TOC_EN}}</nav>
+      <div class="side-pagers">
+        {{SIDE_PREV}}
+        {{SIDE_NEXT}}
+      </div>
+    </aside>
+
+    <article class="letter-paper">
+      <header class="letter-head">
+        <p class="eyebrow">
+          <span class="lang-zh">{{GROUP_LABEL_ZH}}</span>
+          <span class="lang-en">{{GROUP_LABEL_EN}}</span>
+          <span class="sep">·</span>
+          <span>{{DATE_LABEL}}</span>
+        </p>
+        <h1 class="letter-title">
+          <span class="lang-zh">{{TITLE_ZH}}</span>
+          <span class="lang-en">{{TITLE_EN}}</span>
+        </h1>
+        <p class="letter-meta">
+          <span class="lang-zh">{{META_ZH}}</span>
+          <span class="lang-en">{{META_EN}}</span>
+        </p>
+        <div class="source-note lang-zh">{{SOURCE_NOTE_ZH}}</div>
+        <div class="source-note lang-en">{{SOURCE_NOTE_EN}}</div>
+        <p class="copyright-note">版权归原作者及出版方所有 · 仅供学习研究 · 不构成投资建议</p>
+      </header>
+
+      <section class="letter-body lang-zh" data-lang="zh" lang="zh-CN">{{BODY_ZH}}</section>
+      <section class="letter-body lang-en" data-lang="en" lang="en">{{BODY_EN}}</section>
+
+      <footer class="letter-pager">
+        {{PAGER_PREV}}
+        {{PAGER_NEXT}}
+      </footer>
+    </article>
+  </div>
+</main>
+
+<footer class="lib-foot">
+  <div class="wrap foot-inner">
+    <span><a href="/articles/">研究档案</a> · <a href="/articles/buffett/">巴菲特致股东信</a></span>
+    <span>不荐股 · 不承诺收益 · 市场有风险</span>
+  </div>
+</footer>
+
+<script src="/articles/buffett/letters.js" defer></script>
+</body>
+</html>

@@ -23,6 +23,7 @@ import {
   escapeHtml,
   escapeXml,
 } from './lib.mjs';
+import { buildLetters } from './letters.mjs';
 
 const packageJson = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
 const modules = readModules();
@@ -153,11 +154,14 @@ for (const module of modules.values()) {
 
 fs.cpSync(ASSETS_DIR, path.join(siteDir, 'assets'), { recursive: true });
 
+const letters = buildLetters(siteDir);
+
 const today = new Date().toISOString().slice(0, 10);
 const sitemapUrls = [
   { loc: `${SITE_URL}/articles/`, lastmod: today },
   ...metas.map((meta) => ({ loc: meta.canonical, lastmod: meta.updated_at })),
   ...modulePages,
+  ...letters.urls,
 ];
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -213,10 +217,12 @@ const manifest = {
     ...module,
     article_count: moduleCounts.get(module.key) || 0,
   })),
+  libraries: [letters.summary],
 };
 fs.writeFileSync(path.join(DIST_DIR, 'content.json'), `${JSON.stringify(manifest, null, 2)}\n`);
 
 console.log(`[build] articles=${articles.length} modules=${modules.size}`);
+console.log(`[build] letters=${letters.stats.zhCount} (en=${letters.stats.enCount})`);
 console.log(`[build] site:     ${path.relative(ROOT, siteDir)}`);
 console.log(`[build] manifest: ${path.relative(ROOT, path.join(DIST_DIR, 'content.json'))}`);
 console.log(`[build] articles: ${path.relative(ROOT, apiDir)}`);

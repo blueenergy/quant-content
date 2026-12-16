@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{PAGE_TITLE}}</title>
+{{SEO_META}}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700;900&family=Source+Serif+4:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="/articles/buffett/letters.css">
+</head>
+<body class="library-page" data-page="index">
+<header class="lib-top">
+  <div class="wrap lib-top-inner">
+    <a class="brand" href="/" aria-label="返回悟空量化首页">
+      <span class="brand-mark" aria-hidden="true">悟</span>
+      <span class="brand-text"><strong>悟空量化</strong><em>研究档案</em></span>
+    </a>
+    <nav class="lib-nav" aria-label="站点导航">
+      <a href="/articles/">研究档案</a>
+      <a href="/">返回首页</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="lib-hero">
+    <div class="wrap lib-hero-grid">
+      <div class="hero-copy">
+        <p class="kicker"><span class="kicker-dot"></span> 研究档案 · 资料库</p>
+        <h1>巴菲特<span class="accent">致股东信</span></h1>
+        <p class="hero-en">Letters to Shareholders</p>
+        <p class="dek">从合伙公司信到伯克希尔年度信，把巴菲特写给股东和合伙人的原始材料放在一个可搜索、可对照的阅读界面里。</p>
+        <p class="hero-note">中文译本供通读，英文原文供核对。所有数字与表格请以英文原文或年报原件为准。</p>
+      </div>
+      <div class="hero-mark" aria-hidden="true">
+        <span class="mark-top">BRK</span>
+        <span class="mark-year">{{YEAR_MIN}}</span>
+        <span class="mark-rule"></span>
+        <span class="mark-year">{{YEAR_MAX}}</span>
+        <span class="mark-stamp"><b>{{ZH_COUNT}}</b><em>letters</em></span>
+      </div>
+    </div>
+    <div class="wrap lib-stats">
+      <div><b>{{ZH_COUNT}}</b><span>封中文译稿</span></div>
+      <div><b>{{EN_COUNT}}</b><span>封英文原文</span></div>
+      <div><b>3</b><span>个阶段</span></div>
+      <div><b>{{YEAR_MIN}}—{{YEAR_MAX}}</b><span>时间跨度</span></div>
+    </div>
+  </section>
+
+  <section class="wrap lib-content">
+    <div class="continue" id="continue" hidden>
+      <div>
+        <p class="continue-kicker">继续阅读</p>
+        <a class="continue-link" id="continueLink" href="/articles/buffett/">
+          <b id="continueTitle"></b>
+          <span id="continueMeta"></span>
+        </a>
+      </div>
+      <button class="continue-clear" id="continueClear" type="button">清除</button>
+    </div>
+
+    <div class="toolbar" id="toolbar">
+      <label class="searchbox">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="letterSearch" type="search" placeholder="搜索年份或标题，如 1986、合伙人…" autocomplete="off" aria-label="搜索年份或标题">
+        <button id="clearSearch" type="button" aria-label="清除搜索" hidden>×</button>
+      </label>
+      <div class="filters" role="group" aria-label="按阶段筛选">
+        <button class="filter is-on" type="button" data-filter="all">全部 <span>{{COUNT}}</span></button>
+        <button class="filter" type="button" data-filter="partnership">合伙公司信 <span>{{PARTNERSHIP_COUNT}}</span></button>
+        <button class="filter" type="button" data-filter="berkshire-early">伯克希尔早期 <span>{{EARLY_COUNT}}</span></button>
+        <button class="filter" type="button" data-filter="berkshire-annual">年度信 <span>{{ANNUAL_COUNT}}</span></button>
+      </div>
+      <p class="result-count" id="resultCount">显示 {{COUNT}} 封</p>
+    </div>
+
+    <div id="letterGroups">
+      {{GROUP_SECTIONS}}
+    </div>
+
+    <p class="empty" id="empty" hidden>没有找到匹配的信。试试年份，比如 1986，或清空搜索。</p>
+
+    <section class="lib-note" aria-label="材料说明">
+      <p class="note-kicker">材料说明</p>
+      <p>英文原文摘自 <i>Warren Buffett Compilation</i>（Kevin G, 12mv2.com, 2021）；中文译本来自《沃伦·巴菲特全集（1951—2023完整中文精译版）》，译者/出版方未署名。译文仅供对照阅读，版权归原作者及出版方所有，本站仅用于学习研究。</p>
+      <p>表格由 PDF 转换，可能有破损；所有数字、表格与表述请以英文原文或伯克希尔年报原件为准。伯克希尔年度信可在 <a href="https://www.berkshirehathaway.com/letters/letters.html" target="_blank" rel="noopener">伯克希尔官网</a> 核对。</p>
+      <p class="risk">本站内容不构成投资建议，也不代表对任何证券的推荐。</p>
+    </section>
+  </section>
+</main>
+
+<footer class="lib-foot">
+  <div class="wrap foot-inner">
+    <span><a href="/articles/">研究档案</a> · 悟空量化</span>
+    <span>不荐股 · 不承诺收益 · 市场有风险</span>
+  </div>
+</footer>
+
+<script src="/articles/buffett/letters.js" defer></script>
+</body>
+</html>

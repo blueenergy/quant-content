@@ -112,6 +112,64 @@ h1 {
   font-size: 0.66rem;
   color: var(--ink-3);
 }
+.library-band {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 22px;
+  margin-top: 28px;
+  padding: 20px 22px;
+  background: #0a1219;
+  color: #f4f1e8;
+  border: 1px solid #1d2a34;
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+}
+.library-band::after {
+  content: "BRK";
+  position: absolute;
+  right: 18%;
+  top: 50%;
+  transform: translateY(-50%) rotate(-8deg);
+  font-family: var(--mono);
+  font-size: 4.2rem;
+  letter-spacing: 0.08em;
+  color: rgba(244, 241, 232, 0.045);
+  pointer-events: none;
+}
+.library-band:hover { color: #f4f1e8; border-color: #b23a2e; }
+.library-band__kicker {
+  grid-row: 1 / 3;
+  align-self: center;
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.16em;
+  color: #e0604e;
+  text-transform: uppercase;
+}
+.library-band__title {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+.library-band__desc {
+  grid-column: 2;
+  font-size: 0.74rem;
+  line-height: 1.6;
+  color: #a9b4bb;
+}
+.library-band__arrow {
+  grid-column: 3;
+  grid-row: 1 / 3;
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.04em;
+  color: #e0604e;
+  white-space: nowrap;
+}
+.library-band:hover .library-band__arrow { color: #f4f1e8; }
 .list {
   margin-top: clamp(32px, 5vw, 48px);
   display: grid;
@@ -193,4 +251,14 @@ footer { padding-block: 24px; border-top: 1px solid var(--rule); }
 @media (max-width: 760px) {
   .card { grid-template-columns: 1fr; }
   .card__media { min-height: 200px; padding: 12px; }
+  .library-band {
+    grid-template-columns: 1fr auto;
+    gap: 4px 14px;
+    padding: 17px 16px;
+  }
+  .library-band__kicker { grid-row: auto; grid-column: 1 / 3; }
+  .library-band__title { font-size: 1.08rem; }
+  .library-band__desc { grid-column: 1 / 3; font-size: 0.7rem; }
+  .library-band__arrow { grid-column: 1 / 3; grid-row: auto; margin-top: 5px; }
+  .library-band::after { right: 8%; font-size: 3rem; }
 }

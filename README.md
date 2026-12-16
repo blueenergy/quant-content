@@ -1,6 +1,6 @@
 # quant-content
 
-悟空量化公开研究档案。**一个内容源，多个前端消费；先讲为什么，再讲做了什么、怎么做。**
+悟空量化公开研究档案与资料库。**一个内容源，多个前端消费；先讲为什么，再讲做了什么、怎么做。**
 
 这个仓库只放**已发布**的公开文章。私有草稿、证据、Why 决策记录仍然留在 `llm-wiki`；这里放的是蒸馏后的公开版本。
 
@@ -17,6 +17,7 @@
 ```
 quant-content/
 ├── articles/<module>/<kind>.md   # 文章源文件（Markdown + frontmatter）
+├── library/buffett/{en,zh}/       # 巴菲特致股东信源文件（双语）
 ├── modules/<module>.yaml          # 模块元数据：title / why / series / CTA
 ├── assets/                        # 封面、配图、二维码
 ├── schemas/article.schema.json    # frontmatter 契约
@@ -26,7 +27,7 @@ quant-content/
 │   ├── validate.mjs               # 只校验，不写文件
 │   └── build.mjs                  # 生成 dist/
 └── dist/                          # 构建产物，gitignored
-    ├── site/                      # 规范 HTML 站，挂到站点 /articles/
+    ├── site/                      # 规范 HTML 站，挂到站点 /articles/（含 /buffett/ 书信库）
     ├── content.json               # 多前端清单
     └── articles/<slug>.json/.md   # 单篇结构化内容
 ```
@@ -129,6 +130,17 @@ python3 -m http.server 8090 --directory /tmp/quant-preview
       "why": "...",
       "article_count": 1
     }
+  ],
+  "libraries": [
+    {
+      "key": "buffett",
+      "title": "巴菲特致股东信",
+      "url": "/articles/buffett/",
+      "count": 85,
+      "count_en": 75,
+      "year_start": 1957,
+      "year_end": 2022
+    }
   ]
 }
 ```
@@ -152,6 +164,7 @@ python3 -m http.server 8090 --directory /tmp/quant-preview
 - `/articles/`：文章列表
 - `/articles/<slug>/`：文章页
 - `/articles/modules/<module>/`：模块系列页（Why / 研究 / 设计 / 发布）
+- `/articles/buffett/`：巴菲特致股东信书信库（索引 + 85 个双语阅读页 + `letters.json`）
 - `/articles/assets/...`：图片
 - `/articles/sitemap.xml`、`/articles/feed.xml`、`/articles/robots.txt`
 
@@ -258,3 +271,4 @@ docker push "$ACR/wukongquant/quant-content:latest"
 - `articles/national-team/why.md`：国家队动向；slug `national-team`，保持线上 `/articles/national-team/` 不变。正文为 `format: html`，因为包含从现有页面迁移的交互图表；普通新文章用 Markdown 即可，图表可作为 raw HTML 嵌入。
 - `articles/global-market-brief/why.md`：全球市场简报；slug `global-market-brief`，URL `/articles/global-market-brief/`。`format: html`，含 5 张布局化图表与深色顶图。
 - `articles/market-analysis/why.md`：AI大盘分析；slug `market-analysis`，URL `/articles/market-analysis/`。`format: html`，含 4 张布局化图表与深色顶图。
+- `library/buffett/`：巴菲特致股东信书信库，URL `/articles/buffett/`。85 封中文译本 + 75 封英文原文（英文汇编合并切分后与中文一一配对；中文多 10 封未单列合伙信），支持中英切换、目录、搜索、上下篇和字号调节。来源与版权说明见 `library/buffett/README.md`。
