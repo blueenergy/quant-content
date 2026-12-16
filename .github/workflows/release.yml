@@ -43,7 +43,7 @@ jobs:
           sha256sum site.tar.gz > SHA256SUMS
           ls -lh site.tar.gz SHA256SUMS
           echo '--- tarball root ---'
-          tar -tzf site.tar.gz | head -20
+          tar -tzf site.tar.gz | sed -n '1,20p'
 
       - name: Publish GitHub Release
         env:
