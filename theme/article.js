@@ -167,10 +167,81 @@
     });
   }
 
+  function initFeedback() {
+    var form = document.getElementById("articleFeedbackForm");
+    if (!form) return;
+    var slugInput = document.getElementById("feedbackSlug");
+    var msg = document.getElementById("feedbackMsg");
+    var button = form.querySelector('button[type="submit"]');
+    var match = window.location.pathname.match(/^\/articles\/([^/]+)\/?$/);
+    if (slugInput && match) slugInput.value = match[1];
+
+    function field(name) {
+      return form.elements.namedItem(name);
+    }
+    function setMsg(text, kind) {
+      if (!msg) return;
+      msg.textContent = text;
+      msg.className = "feedback-msg" + (kind ? " is-" + kind : "");
+    }
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      var contentEl = field("content");
+      var content = ((contentEl && contentEl.value) || "").trim();
+      if (!content) {
+        setMsg("请先写下你的问题或想法。", "err");
+        if (contentEl) contentEl.focus();
+        return;
+      }
+      var slug = (slugInput && slugInput.value) || (match ? match[1] : "");
+      if (!slug) {
+        setMsg("无法识别当前文章，请刷新页面后重试。", "err");
+        return;
+      }
+      function valueOf(name) {
+        var el = field(name);
+        return ((el && el.value) || "").trim();
+      }
+      var payload = {
+        slug: slug,
+        content: content,
+        name: valueOf("name"),
+        contact: valueOf("contact"),
+        website: valueOf("website"),
+        page_url: window.location.pathname
+      };
+      if (button) { button.disabled = true; button.textContent = "提交中…"; }
+      setMsg("", "");
+      fetch("/api/articles/feedback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      }).then(function (res) {
+        if (res.ok) {
+          form.reset();
+          if (slugInput) slugInput.value = slug;
+          setMsg("已收到，谢谢你的提问。若留了联系方式，我们会回复你。", "ok");
+          return;
+        }
+        if (res.status === 429) {
+          setMsg("提交太频繁，请稍后再试。", "err");
+          return;
+        }
+        setMsg("提交失败，请稍后再试。", "err");
+      }).catch(function () {
+        setMsg("网络异常，请稍后再试。", "err");
+      }).then(function () {
+        if (button) { button.disabled = false; button.textContent = "提交留言"; }
+      });
+    });
+  }
+
   renderLegend();
   renderShareChart();
   initProgress();
   initCopy();
+  initFeedback();
 
   window.addEventListener("resize", scheduleRender);
   if (document.fonts && document.fonts.ready) {

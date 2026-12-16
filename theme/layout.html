@@ -48,6 +48,39 @@
 
 {{BODY}}
 
+<section class="feedback-band" id="feedback" aria-labelledby="feedback-title">
+  <div class="wrap">
+    <div class="feedback-inner">
+      <p class="feedback-kicker"><span class="kicker-dot"></span> 读者提问</p>
+      <h2 id="feedback-title">对本文有疑问，或想展开讨论？</h2>
+      <p class="feedback-dek">把问题留在这里。留言默认不公开；如果留下联系方式，我们会直接回复你。</p>
+      <form class="feedback-form" id="articleFeedbackForm" novalidate>
+        <input type="hidden" name="slug" id="feedbackSlug" value="">
+        <div class="feedback-row">
+          <label class="feedback-field">
+            <span>称呼（选填）</span>
+            <input type="text" name="name" maxlength="50" autocomplete="name" placeholder="怎么称呼你">
+          </label>
+          <label class="feedback-field">
+            <span>联系方式（选填）</span>
+            <input type="text" name="contact" maxlength="100" placeholder="邮箱 / 微信 / QQ，方便回复">
+          </label>
+        </div>
+        <label class="feedback-field">
+          <span>你的问题或想法</span>
+          <textarea name="content" rows="4" maxlength="2000" required placeholder="例如：文中……的数据口径是怎么计算的？"></textarea>
+        </label>
+        <label class="feedback-hp" aria-hidden="true">网站<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+        <div class="feedback-actions">
+          <button class="btn btn-solid feedback-submit" type="submit">提交留言</button>
+          <p class="feedback-msg" id="feedbackMsg" role="status" aria-live="polite"></p>
+        </div>
+        <p class="feedback-note">留言仅用于回复问题和改进内容，不会公开展示，也不会用于营销。</p>
+      </form>
+    </div>
+  </div>
+</section>
+
 <section class="cta-band" aria-labelledby="cta-title">
   <div class="wrap cta-grid">
     <div class="cta-copy">

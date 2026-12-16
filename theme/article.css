@@ -1302,3 +1302,96 @@ a:hover { color: var(--accent-2); }
 @media (max-width: 560px) {
   .evidence-dates li { grid-template-columns: 42px minmax(0, 1fr); }
 }
+
+/* ---------- 读者提问（只收集，不公开展示） ---------- */
+.feedback-band {
+  padding-block: clamp(42px, 6vw, 68px);
+  background: var(--surface);
+  border-top: 1px solid var(--rule);
+}
+.feedback-inner { max-width: 680px; margin-inline: auto; }
+.feedback-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 14px;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.17em;
+  color: var(--ink-2);
+  text-transform: uppercase;
+}
+.feedback-band h2 {
+  margin: 0 0 0.5em;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(1.35rem, 2.6vw, 1.8rem);
+  line-height: 1.35;
+  color: var(--ink);
+}
+.feedback-dek {
+  margin: 0 0 22px;
+  color: var(--ink-2);
+  font-size: 0.9rem;
+  line-height: 1.8;
+}
+.feedback-form { display: grid; gap: 14px; }
+.feedback-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.feedback-field {
+  display: grid;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-3);
+}
+.feedback-field input,
+.feedback-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 0.86rem;
+  line-height: 1.6;
+  resize: vertical;
+}
+.feedback-field input::placeholder,
+.feedback-field textarea::placeholder { color: var(--ink-3); opacity: 0.85; }
+.feedback-field input:focus-visible,
+.feedback-field textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  border-color: var(--accent);
+}
+.feedback-hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.feedback-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.feedback-form .feedback-submit {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+.feedback-form .feedback-submit:hover { background: var(--accent-2); border-color: var(--accent-2); color: #fff; }
+.feedback-form .feedback-submit:disabled { opacity: 0.6; cursor: default; }
+.feedback-msg {
+  min-height: 1.4em;
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  color: var(--ink-2);
+}
+.feedback-msg.is-ok { color: var(--ink); }
+.feedback-msg.is-err { color: var(--accent); }
+.feedback-note { margin: 0; font-size: 0.72rem; line-height: 1.7; color: var(--ink-3); }
+@media (max-width: 560px) {
+  .feedback-row { grid-template-columns: 1fr; }
+}
