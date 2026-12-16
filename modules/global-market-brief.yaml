@@ -1,0 +1,10 @@
+key: global-market-brief
+title: 全球市场简报
+group: overview
+series: global-market-brief
+why: 外盘数据到处都是，缺的是时间、口径和传导链；我们把隔夜全球市场做成 A 股开盘前能用的背景。
+cta_kicker: 免费开放 · 登录即用
+cta_title: 开盘前，先看一眼世界。
+cta_body: 免费注册悟空量化，登录后直接在总览页打开「全球市场简报」。
+repo: quantFinance
+status: active

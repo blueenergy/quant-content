@@ -88,7 +88,7 @@ for (let index = 0; index < articles.length; index += 1) {
     READING_TIME: String(meta.reading_time),
     HERO_ART: hero.html,
     BODY: body,
-    CTA_KICKER: `${escapeHtml(meta.module_title)} · 模块订阅`,
+    CTA_KICKER: escapeHtml(module.cta_kicker || `${meta.module_title} · 模块订阅`),
     CTA_TITLE: escapeHtml(module.cta_title || '今天，要不要看一眼？'),
     CTA_BODY: escapeHtml(module.cta_body || '免费注册悟空量化，登录后查看这个模块。'),
     QQ_URL: escapeHtml(QQ_URL),

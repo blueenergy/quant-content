@@ -1,0 +1,10 @@
+key: market-analysis
+title: AI大盘分析
+group: overview
+series: market-analysis
+why: 收评不缺观点，缺的是同一套口径、同一个时点和可核对的输入；我们把收盘后的复盘做成结构化分析。
+cta_kicker: 免费开放 · 登录即用
+cta_title: 收盘之后，多一双眼睛。
+cta_body: 免费注册悟空量化，登录后直接在总览页打开「AI大盘分析」。
+repo: quantAnalyzer
+status: active

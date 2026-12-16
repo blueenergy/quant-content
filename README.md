@@ -256,3 +256,5 @@ docker push "$ACR/wukongquant/quant-content:latest"
 ## 当前内容
 
 - `articles/national-team/why.md`：国家队动向；slug `national-team`，保持线上 `/articles/national-team/` 不变。正文为 `format: html`，因为包含从现有页面迁移的交互图表；普通新文章用 Markdown 即可，图表可作为 raw HTML 嵌入。
+- `articles/global-market-brief/why.md`：全球市场简报；slug `global-market-brief`，URL `/articles/global-market-brief/`。`format: html`，含 5 张布局化图表与深色顶图。
+- `articles/market-analysis/why.md`：AI大盘分析；slug `market-analysis`，URL `/articles/market-analysis/`。`format: html`，含 4 张布局化图表与深色顶图。
